@@ -1,0 +1,162 @@
+===============================================================================
+  SIREN  //  CONTROLS QUICK REFERENCE
+  Castle Danger Music Company  //  Vocal Polish That Lures Them In
+===============================================================================
+
+Siren is an insert effect for vocals. Put it FIRST on the vocal track. It
+polishes the recorded voice for the mix, and THE ORACLE tells you what to fix
+at the mic next time you record.
+
+The plugin is laid out top to bottom:
+
+  THE VOICE    a live picture of the vocal: what comes in, what goes out,
+               and (in red, hanging from the top) what DE-MUD is cutting
+  THE ORACLE   advice for your recording, plus LEARN
+  THE CHAIN    the polish, in the order the sound goes through it:
+               CLEANUP > DE-MUD > DE-ESS > LEVELER > SCULPT > POLISH > IN / OUT
+
+Quick start: put Siren first on the vocal, press LEARN and play a verse
+(about eight seconds of singing, with its gaps between lines). Note what the
+Oracle lights up for your next session, then fine-tune the chain by ear. Use
+DELTA to check that Siren only removes the nasty bits.
+
+Tip: hover over any knob or switch for a one-line reminder. Double-click a
+knob to reset it, or double-click the value under it to type a number
+(e.g. "100 Hz", "7 kHz", "-3 dB", "40%").
+
+Latency: Siren delays the audio by 2048 samples (about 43 ms at 48 kHz;
+4096 at 88.2/96 kHz) and reports it to your DAW, which compensates
+automatically. It's a mixing tool: don't sing live through it.
+
+
+-------------------------------------------------------------------------------
+THE ORACLE (advice for your recording)
+-------------------------------------------------------------------------------
+The Oracle listens to what comes IN (the raw recording, before any of Siren's
+own controls) and lights a lamp for each check:
+
+  green   fine for a mix
+  amber   worth a look
+  red     fix this next time you record
+  dark    not heard enough yet (leave gaps between lines for ROOM, NOISE
+          and HUM)
+
+  LEVEL     Clipping in the recording (nothing can undo it), or recorded too
+            quietly. Try: preamp gain so the loudest lines peak around
+            -10 dBFS.
+  ROOM      The room ringing on after each line, or a boxy, closet-like
+            sound. Try: sing closer, hang duvets around and behind you, or
+            use a reflection filter.
+  NOISE     Hiss or background noise between lines. Try: turn off fans and
+            air-con, move away from computers, don't max the preamp.
+  HUM       Mains hum (50 / 60 Hz buzz) between lines. Try: check the mic
+            cable and keep it away from power cables and dimmers.
+  DISTANCE  Too close (boomy low end plus pops) or too far (thin and roomy).
+            The MIC DISTANCE gauge shows where you sit, from TOO CLOSE to
+            TOO FAR. About a hand's width (10-15 cm) is the usual sweet spot.
+            A naturally deep voice can read a little "close": that's fine.
+  ESSES     Piercing S and T sounds. Try: angle the mic slightly off your
+            mouth (aim at your chin), or try a darker mic.
+  POPS      Plosive pops on P and B sounds. Try: a pop filter, and sing
+            slightly past the mic rather than straight into it.
+  PRINTED   Reverb, delay, stereo effects or hard pitch correction already
+            on the take. Try: record dry and mono, and add effects and tuning
+            in the mix where you can still change them.
+
+The Oracle only hears the sound, so it can't see your mic or room: each
+finding says what it heard and the usual fix. Its memory is about the last
+few seconds of singing, so it follows a new take; press LISTEN AGAIN to start
+fresh.
+
+  LEARN          Play a verse (about eight seconds of singing): Siren sets
+                 LOW CUT, POPS, DE-MUD (depth and mud), DE-ESS (amount and
+                 frequency) and SCULPT to suit the voice, and switches those
+                 stages on. Levels, the LEVELER, POLISH and SCREAM are left
+                 alone. The preset name shows "Learned". Click again while
+                 it listens to cancel.
+  LISTEN AGAIN   Forget what was heard and start listening again.
+
+
+-------------------------------------------------------------------------------
+THE CHAIN
+-------------------------------------------------------------------------------
+Every stage has its own ON switch. A plate glows while its stage is on. The
+bar under a plate's title shows how much it is turning down right now.
+
+CLEANUP
+  LOW (switch) + LOW CUT    24 dB/oct high-pass, 20-300 Hz (default 90 Hz).
+                            Clears rumble, mic-stand thumps and boom. 80-120
+                            Hz suits most vocals.
+  POPS (switch) + POPS      Plosive tamer. A P or B blast is a burst where
+                            the lows jump far above the voice; only the band
+                            under 200 Hz is turned down, only while it hits.
+                            The low end of THE VOICE flashes "POP" when it
+                            works. Higher catches smaller pops.
+
+DE-MUD  (dynamic resonance and mud suppressor)
+  DEPTH     How hard it ducks narrow peaks that ring out above the voice's
+            own shape (room ring, a harsh mic peak), only while they flare
+            up. The red curve in THE VOICE shows the cuts.
+  MUD       Dynamic cut of boxy 180-550 Hz build-up, only while it piles up
+            above the rest of the voice (low notes, a small room, a singer
+            leaning in).
+  SHARP     Low: catches broad, honky bumps. High: surgical, only narrow,
+            whistling peaks.
+
+DE-ESS
+  AMOUNT    How hard the S and T sounds are turned down, only while they
+            jump out (a smooth high shelf, so the voice keeps its air).
+  FREQ      Where the esses are (3-10 kHz). LEARN puts it under your
+            singer's S sounds. The yellow zone in THE VOICE shows it.
+  LISTEN    Hear only the band the de-esser listens to, to find the esses
+            with FREQ. Switch it off when you're done.
+
+LEVELER
+  PEAKS     Fast compression that catches loud words and shouts.
+  RIDE      Slow gain riding that evens out whole lines, so quiet and loud
+            phrases sit at the same level. It holds still between lines, so
+            breaths and room noise aren't pulled up.
+  The leveler keeps the overall loudness where it was.
+
+SCULPT  (four broad tone controls)
+  CHEST     Warmth and weight around 160 Hz (+/-6 dB).
+  BOX       Cuts the boxy, closed-in area around 420 Hz (0 to -10 dB).
+            Turn UP to open the voice.
+  PRESENCE  Clarity and cut-through around 4 kHz (+/-6 dB).
+  AIR       Breathy sheen above 11 kHz (+/-6 dB).
+
+POLISH
+  HEAT      Gentle, slightly uneven saturation that only bites on the loud
+            parts: thickens the voice and helps it sit.
+  SCREAM    Scream mode, for screamed, growled and distorted vocals: keeps
+            the grit instead of cleaning it up. The de-esser only catches S
+            sounds above the scream's own steady sizzle, DE-MUD goes easy on
+            the upper mids, and HEAT pushes the upper mids for more bite.
+
+IN / OUT
+  INPUT     Level into the chain (-24 to +24 dB). The Oracle always judges
+            the recording's own level.
+  MIX       Blend of the polished vocal with the untouched one.
+  OUTPUT    Level out (-24 to +24 dB).
+  DELTA     Hear ONLY what POPS, DE-MUD and DE-ESS take out. It should sound
+            like thumps, whistles and hissy esses; if you hear the words,
+            turn those stages down.
+  Meters    IN and OUT peak levels.
+
+
+-------------------------------------------------------------------------------
+PRESETS
+-------------------------------------------------------------------------------
+  Factory presets: Default, Lead, Backing, Rap, Scream, Ballad, Intimate,
+  Gentle Touch. Presets never change INPUT or OUTPUT.
+  < >      Step through the presets.
+  SAVE     Save the current settings as your own preset.
+  OPEN     Open your presets folder (to back up or share .siren files):
+             macOS:   ~/Library/Application Support/Castle Danger/Siren/Presets
+             Windows: %APPDATA%\Castle Danger\Siren\Presets
+  DELETE   Delete the selected user preset.
+
+  The UPDATE lamp on the Castle Danger plate lights up when a newer version
+  is on castledangermusic.com. Click it to open the download page.
+
+===============================================================================
