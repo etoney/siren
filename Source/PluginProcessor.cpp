@@ -134,7 +134,7 @@ bool SirenProcessor::pollLearn()
     setParam ("chest", k.chest); setParam ("box", k.box); setParam ("presence", k.presence); setParam ("air", k.air);
     for (auto id : { "lowCutOn", "popOn", "tameOn", "deEssOn", "levelOn", "sculptOn" }) setParam (id, 1.0f);
     setParam ("delta", 0.0f); setParam ("listen", 0.0f);
-    currentPresetName = "Auto-Set";
+    currentPresetName = "Auto-set";
     ++presetVersion;
     return true;
 }
