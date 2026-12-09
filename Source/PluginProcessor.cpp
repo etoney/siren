@@ -152,8 +152,30 @@ const juce::String SirenProcessor::getProgramName (int index)
     return juce::isPositiveAndBelow (index, getNumPrograms()) ? siren::factoryPresets()[(size_t) index].name : "";
 }
 
+// The HOST's program change. Some hosts (seen in Fender Studio Pro, also reported for Cubase, Live and Bitwig) send a
+// program change right after they restore a saved session, with whatever "Program" value they remembered, which
+// wiped the restored settings and put the plugin back on an old preset. So a host program change that comes within a
+// few seconds of a session restore, or that asks for the preset that's already current, is ignored: the saved session
+// always wins. The host is told the real current preset instead. (Same fix as Torment 1.15.1.)
 void SirenProcessor::setCurrentProgram (int index)
 {
+    if (index == currentProgram) return;
+    if (stateRestoredAtMs != 0 && juce::Time::getMillisecondCounter() - stateRestoredAtMs < 3000)
+    {
+        triggerAsyncUpdate();
+        return;
+    }
+    loadProgram (index);
+}
+
+void SirenProcessor::handleAsyncUpdate()
+{
+    updateHostDisplay (juce::AudioProcessorListener::ChangeDetails().withProgramChanged (true));
+}
+
+void SirenProcessor::loadProgram (int index)
+{
+    triggerAsyncUpdate();   // keep the host's "Program" in step, so it never remembers a stale one
     if (! juce::isPositiveAndBelow (index, getNumPrograms())) return;
     currentProgram = index;
     currentPresetName = siren::factoryPresets()[(size_t) index].name;
@@ -260,6 +282,8 @@ void SirenProcessor::getStateInformation (juce::MemoryBlock& destData)
 
 void SirenProcessor::setStateInformation (const void* data, int sizeInBytes)
 {
+    stateRestoredAtMs = juce::jmax ((juce::uint32) 1, juce::Time::getMillisecondCounter());   // see setCurrentProgram
+    triggerAsyncUpdate();
     if (auto xml = getXmlFromBinary (data, sizeInBytes))
         if (xml->hasTagName (apvts.state.getType()))
         {

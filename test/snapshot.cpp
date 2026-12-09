@@ -76,7 +76,7 @@ int main (int argc, char** argv)
         }
         // 2b) SCREAM mode and DELTA on screen
         {
-            proc.setCurrentProgram (4);
+            proc.loadProgram (4);
             check (proc.apvts.getRawParameterValue ("scream")->load() > 0.5f, "the Scream preset turns SCREAM mode on");
             proc.apvts.getParameter ("delta")->setValueNotifyingHost (1.0f);
             sim::Voice sc; sc.scream = true;
@@ -91,15 +91,15 @@ int main (int argc, char** argv)
             proc.apvts.getParameter ("ride")->setValueNotifyingHost (0.9f);
             check (proc.saveUserPreset (name), "save user preset");
             check (SirenProcessor::fileForPresetName (name).existsAsFile(), "preset file exists");
-            proc.setCurrentProgram (0);
+            proc.loadProgram (0);
             check (proc.apvts.getRawParameterValue ("ride")->load() < 0.5f, "factory preset resets ride");
             check (proc.loadUserPreset (SirenProcessor::fileForPresetName (name)), "load user preset");
             check (proc.apvts.getRawParameterValue ("ride")->load() > 0.85f, "user preset restored ride");
             SirenProcessor::fileForPresetName (name).deleteFile();
         }
         // 4) every factory preset loads; state round trip
-        for (int i = 0; i < proc.getNumPrograms(); ++i) proc.setCurrentProgram (i);
-        proc.setCurrentProgram (1);
+        for (int i = 0; i < proc.getNumPrograms(); ++i) proc.loadProgram (i);
+        proc.loadProgram (1);
         juce::MemoryBlock mb; proc.getStateInformation (mb);
         SirenProcessor other; other.setStateInformation (mb.getData(), (int) mb.getSize());
         check (other.apvts.getRawParameterValue ("lowCut")->load() == proc.apvts.getRawParameterValue ("lowCut")->load()
