@@ -74,7 +74,7 @@ fresh.
                  LOW CUT, POPS, DE-MUD (depth and mud), DE-ESS (amount and
                  frequency) and SCULPT to suit the voice, and switches those
                  stages on. Levels, the LEVELER, POLISH and SCREAM are left
-                 alone. The preset name shows "Auto-Set". Click again while
+                 alone. The preset name shows "Auto-set". Click again while
                  it listens to cancel.
   START OVER     The Oracle forgets what it heard and judges the next take
                  from scratch.
