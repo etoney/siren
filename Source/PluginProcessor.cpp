@@ -41,7 +41,7 @@ APVTS::ParameterLayout SirenProcessor::createLayout()
     add ("tameSharp", "Resonance Sharpness", 0, 1, 0.5f, 0, "%");
     sw ("deEssOn", "De-Ess On", true);     add ("deEss", "De-Ess", 0, 1, 0.45f, 0, "%");
     add ("deEssFreq", "De-Ess Freq", 3000, 10000, 6000, 6000, "Hz");
-    sw ("listen", "De-Ess Listen", false);
+    sw ("listen", "Hear Esses", false);
     sw ("levelOn", "Leveler On", true);    add ("peaks", "Peaks", 0, 1, 0.4f, 0, "%");
     add ("ride", "Ride", 0, 1, 0.4f, 0, "%");
     sw ("sculptOn", "Sculpt On", true);
@@ -53,7 +53,7 @@ APVTS::ParameterLayout SirenProcessor::createLayout()
     sw ("scream", "Scream Mode", false);
     add ("mix", "Mix", 0, 1, 1, 0, "%");
     add ("outputDb", "Output", -24, 24, 0, 0, "dB");
-    sw ("delta", "Delta", false);
+    sw ("delta", "Hear Removed", false);
     return { ps.begin(), ps.end() };
 }
 
@@ -134,7 +134,7 @@ bool SirenProcessor::pollLearn()
     setParam ("chest", k.chest); setParam ("box", k.box); setParam ("presence", k.presence); setParam ("air", k.air);
     for (auto id : { "lowCutOn", "popOn", "tameOn", "deEssOn", "levelOn", "sculptOn" }) setParam (id, 1.0f);
     setParam ("delta", 0.0f); setParam ("listen", 0.0f);
-    currentPresetName = "Learned";
+    currentPresetName = "Auto-set";
     ++presetVersion;
     return true;
 }

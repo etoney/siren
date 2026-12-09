@@ -11,14 +11,14 @@ The plugin is laid out top to bottom:
 
   THE VOICE    a live picture of the vocal: what comes in, what goes out,
                and (in red, hanging from the top) what DE-MUD is cutting
-  THE ORACLE   advice for your recording, plus LEARN
+  THE ORACLE   advice for your recording, plus AUTO-SET
   THE CHAIN    the polish, in the order the sound goes through it:
                CLEANUP > DE-MUD > DE-ESS > LEVELER > SCULPT > POLISH > IN / OUT
 
-Quick start: put Siren first on the vocal, press LEARN and play a verse
+Quick start: put Siren first on the vocal, press AUTO-SET and play a verse
 (about eight seconds of singing, with its gaps between lines). Note what the
 Oracle lights up for your next session, then fine-tune the chain by ear. Use
-DELTA to check that Siren only removes the nasty bits.
+HEAR REMOVED to check that Siren only removes the nasty bits.
 
 Tip: hover over any knob or switch for a one-line reminder. Double-click a
 knob to reset it, or double-click the value under it to type a number
@@ -65,16 +65,19 @@ own controls) and lights a lamp for each check:
 
 The Oracle only hears the sound, so it can't see your mic or room: each
 finding says what it heard and the usual fix. Its memory is about the last
-few seconds of singing, so it follows a new take; press LISTEN AGAIN to start
+few seconds of singing, so it follows a new take; press START OVER to start
 fresh.
 
-  LEARN          Play a verse (about eight seconds of singing): Siren sets
+  AUTO-SET       Click it, then play the vocal (about eight seconds of
+                 singing). The button counts up (SINGING... 45%) and
+                 shows AUTO-SET DONE when finished. Siren sets
                  LOW CUT, POPS, DE-MUD (depth and mud), DE-ESS (amount and
                  frequency) and SCULPT to suit the voice, and switches those
                  stages on. Levels, the LEVELER, POLISH and SCREAM are left
-                 alone. The preset name shows "Learned". Click again while
+                 alone. The preset name shows "Auto-set". Click again while
                  it listens to cancel.
-  LISTEN AGAIN   Forget what was heard and start listening again.
+  START OVER     The Oracle forgets what it heard and judges the next take
+                 from scratch.
 
 
 -------------------------------------------------------------------------------
@@ -106,10 +109,10 @@ DE-MUD  (dynamic resonance and mud suppressor)
 DE-ESS
   AMOUNT    How hard the S and T sounds are turned down, only while they
             jump out (a smooth high shelf, so the voice keeps its air).
-  FREQ      Where the esses are (3-10 kHz). LEARN puts it under your
+  FREQ      Where the esses are (3-10 kHz). AUTO-SET puts it under your
             singer's S sounds. The yellow zone in THE VOICE shows it.
-  LISTEN    Hear only the band the de-esser listens to, to find the esses
-            with FREQ. Switch it off when you're done.
+  HEAR ESSES  Play only the band the de-esser listens to, so you can move
+            FREQ onto the S sounds. Switch it off when you're done.
 
 LEVELER
   PEAKS     Fast compression that catches loud words and shouts.
@@ -138,7 +141,7 @@ IN / OUT
             the recording's own level.
   MIX       Blend of the polished vocal with the untouched one.
   OUTPUT    Level out (-24 to +24 dB).
-  DELTA     Hear ONLY what POPS, DE-MUD and DE-ESS take out. It should sound
+  HEAR REMOVED  Play ONLY what POPS, DE-MUD and DE-ESS take out. It should sound
             like thumps, whistles and hissy esses; if you hear the words,
             turn those stages down.
   Meters    IN and OUT peak levels.

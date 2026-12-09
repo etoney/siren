@@ -66,7 +66,7 @@ public:
 private:
     SirenProcessor& proc;
     siren::Reading reading;
-    juce::TextButton listenButton { "LISTEN AGAIN" }, learnButton { "LEARN" };
+    juce::TextButton listenButton { "START OVER" }, learnButton { "AUTO-SET" };
     juce::Rectangle<int> lampArea, gainArea, textArea, statusArea;
     juce::String lastKey;
     bool justLearned = false;
