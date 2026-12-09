@@ -559,10 +559,10 @@ void VoiceView::paint (juce::Graphics& g)
 // THE ORACLE
 OraclePanel::OraclePanel (SirenProcessor& p) : proc (p)
 {
-    listenButton.setTooltip ("Forget what the Oracle heard and start listening again (after you load a new take)");
+    listenButton.setTooltip ("START OVER: the Oracle forgets what it heard and judges the next take from scratch");
     listenButton.onClick = [this] { proc.cancelLearn(); proc.resetOracle(); justLearned = false; refresh(); };
-    learnButton.setTooltip ("Play a verse: Siren listens for a few seconds of singing, then sets LOW CUT, POPS, DE-MUD, DE-ESS and SCULPT to suit the voice. "
-                            "Click again to cancel");
+    learnButton.setTooltip ("AUTO-SET: click, then play about 8 seconds of the vocal. Siren sets LOW CUT, POPS, DE-MUD, DE-ESS and SCULPT "
+                            "to suit the voice. Your levels are left alone. Click again to cancel");
     learnButton.onClick = [this]
     {
         if (proc.isLearning()) proc.cancelLearn(); else { proc.startLearn(); justLearned = false; }
@@ -596,7 +596,8 @@ void OraclePanel::refresh()
     reading = siren::readOracle (proc.engine.oracle);
     if (proc.pollLearn()) { justLearned = true; learnFlash = 1.0f; }
     learnFlash *= 0.9f;
-    learnButton.setButtonText (proc.isLearning() ? "LISTENING " + juce::String (juce::roundToInt (proc.learnProgress() * 100)) + "%" : "LEARN");
+    learnButton.setButtonText (proc.isLearning() ? "SINGING... " + juce::String (juce::roundToInt (proc.learnProgress() * 100)) + "%"
+                                                 : (justLearned && learnFlash > 0.05f) ? "AUTO-SET DONE" : "AUTO-SET");
     repaint();
 }
 
@@ -611,9 +612,9 @@ void OraclePanel::paint (juce::Graphics& g)
 
     // status line
     juce::String status;
-    if (proc.isLearning()) status = "LEARN: play a verse... " + juce::String (reading.seconds, 1) + " / " + juce::String ((int) SirenProcessor::kLearnSeconds) + " s heard";
+    if (proc.isLearning()) status = "AUTO-SET: play the vocal... " + juce::String (reading.seconds, 1) + " / " + juce::String ((int) SirenProcessor::kLearnSeconds) + " s heard";
     else if (! reading.enough) status = reading.seconds < 0.05f ? "Listening. Play the vocal (a verse, with its gaps between lines)." : "Listening... " + juce::String (reading.seconds, 1) + " s of singing heard";
-    else status = "Heard " + juce::String (juce::roundToInt (reading.seconds)) + " s of singing" + (justLearned ? "  //  LEARNED: the chain is set" : "");
+    else status = "Heard " + juce::String (juce::roundToInt (reading.seconds)) + " s of singing" + (justLearned ? "  //  AUTO-SET DONE: the chain is set" : "");
     g.setColour (justLearned ? pal::hazard : pal::paint.withAlpha (0.85f)); g.setFont (tex::plainBold (11.0f));
     g.drawText (status, statusArea.toFloat(), juce::Justification::centredLeft);
 
@@ -722,7 +723,7 @@ SirenEditor::SirenEditor (SirenProcessor& p)
            { makeSwitch ("lowCutOn", "LOW", "Low cut on / off"), makeSwitch ("popOn", "POPS", "Plosive tamer on / off") });
     plate ("DE-MUD", { makeKnob ("tameDepth", "Depth"), makeKnob ("mud", "Mud"), makeKnob ("tameSharp", "Sharp") },
            { makeSwitch ("tameOn", "ON", "Resonance and mud suppressor on / off") }, &proc.engine.grTame);
-    listenButton = makeSwitch ("listen", "LISTEN", "Hear only the band the de-esser listens to, to find the S sounds with FREQ");
+    listenButton = makeSwitch ("listen", "HEAR ESSES", "HEAR ESSES: play only the band the de-esser listens to, so you can move FREQ onto the S sounds. Switch it off when done");
     plate ("DE-ESS", { makeKnob ("deEss", "Amount"), makeKnob ("deEssFreq", "Freq") },
            { makeSwitch ("deEssOn", "ON", "De-esser on / off") }, &proc.engine.grDeEss, listenButton);
     plate ("LEVELER", { makeKnob ("peaks", "Peaks"), makeKnob ("ride", "Ride") },
@@ -732,7 +733,7 @@ SirenEditor::SirenEditor (SirenProcessor& p)
     screamButton = makeSwitch ("scream", "SCREAM", "Scream mode: keeps the grit of screamed and distorted vocals instead of cleaning it up");
     plate ("POLISH", { makeKnob ("heat", "Heat") }, { makeSwitch ("polishOn", "ON", "Saturation on / off") }, nullptr, screamButton);
     plate ("IN / OUT", { makeKnob ("inputDb", "Input"), makeKnob ("mix", "Mix"), makeKnob ("outputDb", "Output") }, {});
-    deltaButton = makeSwitch ("delta", "DELTA", "Hear only what POPS, DE-MUD and DE-ESS take out (to check they only remove the nasty bits)");
+    deltaButton = makeSwitch ("delta", "HEAR REMOVED", "HEAR REMOVED: play only what POPS, DE-MUD and DE-ESS take out. You should hear thumps, whistles and hiss, not words");
 
     presetBox.onPick = [this] (int id)
     {
@@ -841,12 +842,12 @@ void SirenEditor::layoutPlate (Plate& pl, juce::Rectangle<int> area)
     if (pl.title == "IN / OUT")
     {
         meterArea = inner.removeFromRight (52); inner.removeFromRight (6);
-        deltaButton->setBounds (area.getRight() - 88, area.getY() + 7, 78, 22);
+        deltaButton->setBounds (area.getRight() - 128, area.getY() + 7, 118, 22);
     }
     if (perKnob) inner = area.reduced (10, 6).withTrimmedTop (30);
     if (pl.cellButton != nullptr)   // LISTEN / SCREAM: a big switch in its own cell after the knobs
     {
-        auto cell = inner.removeFromRight (juce::jmax (84, inner.getWidth() / ((int) pl.knobs.size() + 1)));
+        auto cell = inner.removeFromRight (juce::jmax (100, inner.getWidth() / ((int) pl.knobs.size() + 1)));
         pl.cellButton->setBounds (cell.withSizeKeepingCentre (cell.getWidth() - 4, 26).translated (0, -8));
     }
     const int w = inner.getWidth() / (int) pl.knobs.size();
@@ -896,7 +897,7 @@ void SirenEditor::resized()
     r.removeFromTop (4);
     bandAreas[1] = r.removeFromTop (bandH);
     auto row = r;
-    const std::vector<float> weights { 2.3f, 3.0f, 3.4f, 2.5f, 3.9f, 2.9f, 3.6f };   // CLEANUP DE-MUD DE-ESS LEVELER SCULPT POLISH IN/OUT
+    const std::vector<float> weights { 2.3f, 2.8f, 3.8f, 2.5f, 4.0f, 2.9f, 3.8f };   // CLEANUP DE-MUD DE-ESS LEVELER SCULPT POLISH IN/OUT
     float total = 0; for (auto w : weights) total += w;
     const int avail = row.getWidth() - gap * (int) (weights.size() - 1);
     for (size_t i = 0; i < plates.size(); ++i)
@@ -1206,12 +1207,12 @@ void SirenEditor::paintOverChildren (juce::Graphics& g)
     if (deltaButton != nullptr && deltaButton->getToggleState())
     {
         g.setColour (pal::hazard); g.setFont (tex::stencil (13.0f).withExtraKerningFactor (0.1f));
-        g.drawText ("DELTA: YOU HEAR ONLY WHAT SIREN REMOVES", voiceArea.reduced (16, 14).removeFromTop (16), juce::Justification::centredRight);
+        g.drawText ("HEAR REMOVED: ONLY WHAT SIREN TAKES OUT", voiceArea.reduced (16, 14).removeFromTop (16), juce::Justification::centredRight);
     }
     else if (listenButton != nullptr && listenButton->getToggleState())
     {
         g.setColour (pal::hazard); g.setFont (tex::stencil (13.0f).withExtraKerningFactor (0.1f));
-        g.drawText ("LISTEN: YOU HEAR ONLY THE DE-ESSER'S BAND", voiceArea.reduced (16, 14).removeFromTop (16), juce::Justification::centredRight);
+        g.drawText ("HEAR ESSES: ONLY THE DE-ESSER'S BAND", voiceArea.reduced (16, 14).removeFromTop (16), juce::Justification::centredRight);
     }
     if (meterArea.isEmpty()) return;
     auto m = meterArea.toFloat().reduced (2.0f, 4.0f);

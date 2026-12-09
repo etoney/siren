@@ -70,7 +70,7 @@ int main (int argc, char** argv)
             feed (b, 12.0f);
             check (proc.pollLearn(), "LEARN finishes after a few seconds of singing");
             check (proc.apvts.getRawParameterValue ("lowCut")->load() > lc0 + 20, "LEARN raised LOW CUT for a singer too close to the mic");
-            check (proc.getCurrentPresetName() == "Learned", "preset name shows Learned");
+            check (proc.getCurrentPresetName() == "Auto-Set", "preset name shows Auto-Set");
             ke->refreshForSnapshot();
             check (writePng (ed->createComponentSnapshot (ed->getLocalBounds(), true, 2.0f), dir.getChildFile ("gui_learned.png")), "learned snapshot");
         }

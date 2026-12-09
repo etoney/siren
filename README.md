@@ -9,11 +9,11 @@ A Castle Danger Music Company insert effect (VST3 / AU, built with JUCE). Put it
 |---|---|
 | **Cleanup** | Low cut (24 dB/oct, 20-300 Hz) and **Pops**: a plosive tamer that ducks only the band under 200 Hz while a P / B blast pushes the lows far above the voice's own low/mid balance. Each with its own switch |
 | **De-Mud** | STFT suppressor (linked L/R). **Depth**: ducks narrow peaks that stand out of a fine (+-160 Hz minimum, so harmonics are never mistaken for bumps) vs broad spectral envelope, 120 Hz-12 kHz. **Mud**: dynamic cut of 180-550 Hz when it sits too far over the 1-4 kHz band (~0.5 s average). **Sharp** sets the fine envelope's width |
-| **De-Ess** | Dynamic high shelf (no split-band phase smear) driven by the S band vs the whole voice; **Freq** 3-10 kHz; **Listen** plays the detector band |
+| **De-Ess** | Dynamic high shelf (no split-band phase smear) driven by the S band vs the whole voice; **Freq** 3-10 kHz; **Hear Esses** plays the detector band |
 | **Leveler** | **Peaks**: RMS compressor riding over the 2 s level. **Ride**: slow phrase-level gain toward the 4 s average, held still between lines. Automatic make-up keeps the long-term loudness |
 | **Sculpt** | Chest (160 Hz bell), Box (420 Hz cut), Presence (4 kHz bell), Air (11 kHz shelf) |
 | **Polish** | **Heat**: unity-gain soft saturation with a little asymmetry. **Scream** mode: de-esser threshold rides above the scream's steady sizzle, De-Mud eases off above 1.5 kHz, Heat pre-emphasises 2.5 kHz |
-| **In / Out** | Input, Mix, Output, meters, and **Delta** (hear only what Pops + De-Mud + De-Ess remove) |
+| **In / Out** | Input, Mix, Output, meters, and **Hear Removed** (only what Pops + De-Mud + De-Ess take out) |
 
 Latency: 2048 samples at 44.1/48 kHz, 4096 at 88.2/96 kHz, 8192 above (reported to the host). With every stage off Siren is a clean delay (nulls at -130 dB).
 
@@ -31,7 +31,7 @@ It measures the raw input (the recording) and lights eight lamps, each with what
 | **Pops** | Frames where the band under 120 Hz suddenly carries the frame |
 | **Printed** | Long decaying tails 450 ms after lines (reverb), echoes, stereo side energy, and a YIN pitch track: hard tuning holds notes dead still on a semitone grid |
 
-**Learn** listens for 8 s of singing, then sets Low Cut, Pops, De-Mud depth and mud, De-Ess amount and frequency (under the loudest 1/3-octave band of the S sounds), and Sculpt.
+**Auto-Set** listens for 8 s of singing, then sets Low Cut, Pops, De-Mud depth and mud, De-Ess amount and frequency (under the loudest 1/3-octave band of the S sounds), and Sculpt.
 
 The thresholds were set on simulated vocals (`test/voice_sim.h`: a glottal pulse through vowel formants with vibrato, S / T / P consonants and phrase gaps, with switchable proximity, distance, boxiness, ringing, room, reverb, delay, stereo effects, hiss, hum, clipping, hard tuning and screaming) and should be checked on real recordings. A naturally deep voice reads a bit "close" on the gauge; the lamp only goes red with pops too.
 
